@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use Rebuild Dossier, please cite this software."
+type: software
+title: "Rebuild Dossier"
+authors:
+  - family-names: Fawcett
+    given-names: Parker
+    orcid: "https://orcid.org/0009-0003-9699-7422"
+repository-code: "https://github.com/Parker-Fawcett/rebuild-dossier"
+url: "https://www.parkerfawcett.com/"
