@@ -1,4 +1,8 @@
-# rebuild-dossier
+# Rebuild Dossier
+
+Rebuild Dossier reads an existing app and produces a specification and tests for a coding agent. The agent builds the replacement. You can then check how closely it behaves like the original.
+
+[Try the interactive experiment](https://www.parkerfawcett.com/writing/the-do-nothing-app-that-passed-every-test/#experiment) · [Inspect the test logs](evidence/baselines/constant-200/README.md) · [Read the scoring protocol](evidence/fidelity-oracle/PROTOCOL.md)
 
 [![DOI](https://zenodo.org/badge/1308271634.svg)](https://doi.org/10.5281/zenodo.22036800)
 [![arXiv:2608.23616](https://img.shields.io/badge/arXiv-2608.23616-b31b1b.svg)](https://arxiv.org/abs/2608.23616)
@@ -8,22 +12,11 @@
 
 ## Why passing tests isn't enough
 
-**A deliberately trivial HTTP-200 stub passed all 20 visible and 12 held-out test files, but matched 0 of 77 checks in a separate behavioral fidelity battery.** Passing those test files did not mean the implementation reproduced the application.
+I wrote a handler that returns HTTP 200 and an empty JSON object for every request. It passed **20 visible and 12 held-out test files** generated for a single app.
 
-The archived suites accepted a handler that returned `200` with an empty JSON object; their tests did not enforce the application's authentication, validation, or response-body behavior. A separate **author-written** fidelity oracle compared the original application's status codes and top-level response keys: the stub failed all 77 full-match checks. This is a deliberately constructed control on one application, **not** a coding-agent rebuild or a claim about how often agents fail.
+I then compared its replies with the original app using separate checks I wrote. Of 132 cases, 55 depended on a database and were excluded. Of the remaining 77, just 12 matched the HTTP status and **zero matched both status and response shape**. The handler was a deliberately simple control. These numbers describe one application and cannot estimate how often coding agents fail.
 
-- **[Constant-200 baseline: reproduction steps, test logs, and results](evidence/baselines/constant-200/README.md)**
-- **[Fidelity oracle: frozen protocol, scoring rule, and limitations](evidence/fidelity-oracle/PROTOCOL.md)**
-- **[Research preprint](https://arxiv.org/abs/2608.23616)** (broader tool and earlier evaluation; the specific constant-200 control is documented in the linked baseline)
-
-Rebuild Dossier addresses parts of this assurance gap by extracting interface contracts, surfacing ambiguities for explicit decisions, and generating mutation-tested checks before a coding agent rebuilds the application.
-
-An MCP server that reverse-engineers a trustworthy **rebuild spec** — a locked `CLAUDE.md`,
-`.claude/` config, and a mutation-tested test suite — out of an existing app, so any coding
-agent can rebuild it cleanly against that spec instead of guessing.
-
-**It does not rebuild the app.** It produces the spec, contracts, and tests a coding agent
-consumes to do that separately. This boundary is deliberate — see [Why](#why) below.
+The MCP server extracts interface contracts, flags ambiguities for review and generates a locked `CLAUDE.md`, a `.claude/` configuration and mutation-tested checks. See [why the rebuild runs separately](#why) and the [earlier tool evaluation](https://arxiv.org/abs/2608.23616).
 
 > **Validated against a real app.** The core loop (ingest, resolve cases, generate spec) has been
 > tested end-to-end against a real, messy repo with two independent fresh-agent handoffs on two
