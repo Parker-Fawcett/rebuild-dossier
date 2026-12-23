@@ -17,6 +17,11 @@ The file is committed **byte-for-byte as received**. SHA-256:
 `af2c744d923299f4167bfd78b3089c34ef2fb9217ecd4d44aab79d9b3f2dc0d4`. No check is edited, added or
 dropped, including any check the original turns out not to satisfy.
 
+Note added 2026-12-23: the SHA-256 above is of the file as received, committed in `b74b856` under its
+earlier name. In #66 the file was renamed and its `author` field was changed from the researcher's name
+to a role description. The 59 checks are unchanged. SHA-256 of the current file:
+`e0a257ccff882fe0aad13a3c38dd2cb4df275f60fce3d17d7901fe12b3dfe917`.
+
 It holds 59 checks covering all 32 routes, 15 `needs_database` notes, and 6 ambiguity or bug notes.
 By expected status:
 - 45 expect `401`;
