@@ -1,6 +1,6 @@
-# Independent ablation-reproduction attempt — S. N. Ahmed, 2026-09-15
+# Independent ablation-reproduction attempt — the external researcher, 2026-09-15
 
-Following his test-suite reproduction (`ahmed-reproduction-2026-08-30.md`), S. N. Ahmed
+Following his test-suite reproduction (`independent-researcher-reproduction-2026-08-30.md`), the external researcher
 independently attempted to reproduce the project's with/without-hooks ablation experiment
 himself, using only this repository's own public, documented harness
 (`ablation/claude-code/setup.sh`, `run-trial.sh`) and public target repositories
@@ -55,5 +55,5 @@ enforcement effect itself.
 
 ## Attribution
 
-Reported by S. N. Ahmed via direct correspondence (a full session transcript) with the
+Reported by the external researcher via direct correspondence (a full session transcript) with the
 project author, summarized here factually with his permission to be named and cited.

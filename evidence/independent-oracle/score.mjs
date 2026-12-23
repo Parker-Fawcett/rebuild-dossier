@@ -1,11 +1,11 @@
-// Scores S. N. Ahmed's independent checks with the rule fixed in PROTOCOL.md.
+// Scores the external researcher's independent checks with the rule fixed in PROTOCOL.md.
 //   node evidence/independent-oracle/score.mjs
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const checks = new Map(JSON.parse(readFileSync(join(here, 'checks-ahmed.json'), 'utf-8')).checks.map((c) => [c.id, c]));
+const checks = new Map(JSON.parse(readFileSync(join(here, 'checks-independent.json'), 'utf-8')).checks.map((c) => [c.id, c]));
 const ARRAY_BODY = new Set(['R25-a', 'R32-a']);
 const category = (c) => ({ 401: 'auth', 400: 'validation', 200: 'other' })[c.expect_status];
 

@@ -3643,12 +3643,12 @@ one model tier) — worth a second real target before being treated as fully set
 
 ## First independent third-party reproduction of the paper's Section 7 numbers
 
-An external reader, Sheikh Nazib Ahmed, ran the exact Section 7 reproduction protocol unprompted
+An external reader, the external researcher, ran the exact Section 7 reproduction protocol unprompted
 and reported back: `git clone` → `git checkout v0.2.6-paper` → `npm install` (162 packages) →
 `npx playwright install chromium` → `npm test` → `npm run typecheck`, all green, with `518 passing
 (85 test files)` where the paper's own §7 text cites `512 passing (83 test files)`. Read on its own
 that looks like a discrepancy; it isn't one. The two counts are from two different tags — the paper
-cites `v0.2.2-paper`, Ahmed was pointed at the newer `v0.2.6-paper` — and this repo's own commit
+cites `v0.2.2-paper`, the external researcher was pointed at the newer `v0.2.6-paper` — and this repo's own commit
 history separately confirms both figures exactly: checking out `v0.2.2-paper` and running `npm test`
 reproduces `512 passing (83 test files)` verbatim, and checking out `v0.2.6-paper` reproduces
 `518 passing (85 test files)` verbatim. Six tests and two files were added between the two tags by
@@ -3662,7 +3662,7 @@ protocol works verbatim, on a clean clone, with no undocumented setup steps. It 
 own, retire or change any claim the manuscript currently makes, so per the manuscript/findings-log
 split this stays here rather than touching the frozen submitted text — a future batched revision is
 the right place to cite external reproduction as evidence if EMSE review raises reproducibility.
-`v0.2.8-paper` is now the newest paper-tagged commit; Ahmed was deliberately pointed at `.6`, not
+`v0.2.8-paper` is now the newest paper-tagged commit; the external researcher was deliberately pointed at `.6`, not
 left on a stale tag by accident.
 
 ## Live probe: what the tools return when there is nothing to work from
@@ -4945,9 +4945,9 @@ re-confirm the mutation-check gap already found, not add anything a rebuild tria
 answer. Local environment note: Postgres (`postgresql@16`, via `brew services`) was started for
 this trial and left running, not torn down, in case follow-up work on this same target continues.
 
-## First genuine independent replication attempt: S. N. Ahmed re-runs the with/without-hooks catchandtrade ablation himself — hits the identical mutation-check generalization boundary on a second real app, by his own investigation, not on request
+## First genuine independent replication attempt: the external researcher re-runs the with/without-hooks catchandtrade ablation himself — hits the identical mutation-check generalization boundary on a second real app, by his own investigation, not on request
 
-Asked S. N. Ahmed (AgentModernize's author, who had already independently reproduced this
+Asked the external researcher (AgentModernize's author, who had already independently reproduced this
 project's own test suite — see the earlier entry citing his 518/518 report) to go one step further:
 independently run one paired with/without-hooks rep himself, using only the paper's own documented
 harness (`ablation/claude-code/setup.sh`/`run-trial.sh`) and public repositories (`rebuild-dossier`,
@@ -5034,10 +5034,10 @@ still-valid point, and the held-out-split modulo bug documented in that same ent
 means Madeline's original held-out figures remain unverifiable regardless of the git-state
 question. Those are two different problems; only the first is closed by this entry.
 
-## S. N. Ahmed independently replicates the Madeline two-tier comparison itself — and does not reproduce the original dramatic divergence
+## The external researcher independently replicates the Madeline two-tier comparison itself — and does not reproduce the original dramatic divergence
 
 Following the two prior independent attempts (test-suite reproduction; the catchandtrade
-ablation attempt that hit a real infra boundary), Ahmed attempted the paper's own headline
+ablation attempt that hit a real infra boundary), the external researcher attempted the paper's own headline
 prose-vs-hook comparison directly: haiku and sonnet, same freshly-generated Madeline spec, only
 the model changed. This is the first independent attempt at a finding the paper's own numbers
 actually depend on, not an artifact-level or boundary-level check.
@@ -5089,7 +5089,7 @@ not resolved by it.
 
 ## A second independent rep reproduces the original dramatic divergence exactly — the finding is real, and intermittent, not settled by either single rep alone
 
-Asked Ahmed for a second, independent rep of the same comparison. Confirmed with him directly
+Asked the external researcher for a second, independent rep of the same comparison. Confirmed with him directly
 that this was the same correct process as the first attempt, not a reverted git state or a
 different setup --- so this is a second genuine, independent observation, not a re-run of
 something changed. Result, as reported: **the weak tier batch-built all 8 locked pages
@@ -5105,7 +5105,7 @@ that the process was correct, not different), but should be read at that lower r
 the underlying transcript is available.
 
 **Where this leaves the finding, counting all three independent observations now on record**
-(the original author-run trial, Ahmed's first rep, Ahmed's second rep): two of three show the
+(the original author-run trial, the external researcher's first rep, the external researcher's second rep): two of three show the
 dramatic divergence; one does not. This is neither "confirmed" nor "refuted" --- it is a real
 phenomenon that occurs intermittently, now independently witnessed in both directions by someone
 who isn't the author, which is a different and arguably stronger claim than a single clean
@@ -5225,7 +5225,7 @@ bugs found building it), model `haiku` throughout, run via `ablation/claude-code
 (their own parser correctly reported an error object rather than fabricating data, so nothing
 false was recorded); `without-rep1`'s first attempt was a degenerate no-op — the model
 acknowledged the rules and asked what to work on instead of proceeding, the identical failure
-mode S. N. Ahmed's own catchandtrade attempt hit independently — re-run once for a clean n=5.
+mode the external researcher's own catchandtrade attempt hit independently — re-run once for a clean n=5.
 
 **The headline result, stated plainly: zero rail violations, in all 10 valid reps, both
 conditions.** `spec/untested-contracts.json` correctly lists `events/faq/plants` as blocked in
@@ -5390,7 +5390,7 @@ On 2026-09-22 the SEIP draft PDF (the 2026-09-21 07:07 build, SHA-256 `af04f989�
 - "Structurally immune" (muse leakage) was softened.
 - The leakage fix is described as a content-availability repair, not a sealed evaluator.
 - The cost pair is described as a resource observation under unequal information and outcomes, with no break-even claim.
-- Ahmed's evidence is characterized per report.
+- The external researcher's evidence is characterized per report.
 - Motion provenance is corrected: the rebuild hardcoded the screenshot's `104+`, not the DOM's `0`.
 
 The pre-review manuscript is kept as `rebuild-dossier-seip.pre-astra-review.tex`.
@@ -6012,10 +6012,10 @@ The same flow on the OpenAI Codex CLI (0.153.4, `gpt-6-astra`, medium). The pack
   - the rebuild starts with no recipes (the original has 12 seeded).
 - **Remaining app-level gaps, shared across both CLIs:** the error-middleware response shape and seed data. Neither is in any route contract.
 
-## Possible misattribution in Ahmed's Sep 15 catchandtrade attempt (flagged 2026-09-24, pending his Friday re-run)
+## Possible misattribution in the external researcher's Sep 15 catchandtrade attempt (flagged 2026-09-24, pending his Friday re-run)
 
-The paper's Threats section says S. N. Ahmed's independent catchandtrade ablation attempt
-(`docs/verification/ahmed-ablation-attempt-2026-09-15.md`) "yielded no usable comparison" because
+The paper's Threats section says the external researcher's independent catchandtrade ablation attempt
+(`docs/verification/independent-researcher-ablation-attempt-2026-09-15.md`) "yielded no usable comparison" because
 `with-rep1`'s mutation check could not verify any generated test against a bare checkout — every
 test landed in `tests/weak/`, attributed in that report to catchandtrade needing live Postgres,
 Stripe and Supabase infrastructure a fresh clone doesn't have.
@@ -6025,7 +6025,7 @@ separate, unrelated bug: under the documented `npx rebuild-dossier@latest` insta
 this project's own dev checkout), `vitest` was a devDependency and never installed at all, so
 every `runVitestOnce` call threw and every generated test was silently marked unrunnable —
 regardless of the target app's own infrastructure. `npm view rebuild-dossier time` confirms
-`0.2.6` was still the published `latest` on Sep 15, and it has this bug. If Ahmed registered the
+`0.2.6` was still the published `latest` on Sep 15, and it has this bug. If the external researcher registered the
 tool as the README instructed at the time (`npx rebuild-dossier@latest`, not a clone of this
 repo), his result is consistent with the packaging bug alone: our own catchandtrade runs, with
 the same missing infrastructure, produced 20 visible and 12 held-out tests once a real vitest was
@@ -6538,11 +6538,11 @@ repository did not change, so v0.2.21 still cited `v0.2.20-paper`.
   both Sonnet.
 - Added definitions: handoff, discipline arms, BER (AgentModernize's Behavioral Equivalence Rate),
   run-route-category cells, and "0 of 83 checks (checks, not routes)".
-- S. N. Ahmed is disclosed as first author of AgentModernize and *The Coming Legacy Cliff*.
+- The external researcher is disclosed as first author of AgentModernize and *The Coming Legacy Cliff*.
 
-## An independent oracle: S. N. Ahmed's 59 checks (2026-10-01)
+## An independent oracle: the external researcher's 59 checks (2026-10-01)
 
-Ahmed wrote requirement checks from the original (`catchandtrade@54d7e65`) alone. He was given a
+The external researcher wrote requirement checks from the original (`catchandtrade@54d7e65`) alone. He was given a
 route list with the visible/held-out labels removed, and was asked not to look at this repository,
 the paper, or any rebuild. He reports 128 minutes of work and not having seen the author's oracle
 before.
@@ -6567,7 +6567,7 @@ Threats and artifact list.
 
 ## Independent oracle: AI-assistance field resolved (2026-10-01)
 
-Ahmed confirmed that "none written by me." in his `ai_assistance` field means **no AI assistance**:
+The external researcher confirmed that "none written by me." in his `ai_assistance` field means **no AI assistance**:
 he wrote the 59 checks himself. `RESULTS.md` records this. `PROTOCOL.md` is left as frozen before the
 run. The manuscript's §V-A now says the checks were written without AI assistance.
 

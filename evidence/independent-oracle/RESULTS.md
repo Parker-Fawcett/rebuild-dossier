@@ -24,7 +24,7 @@ These agree with the author's oracle (`evidence/fidelity-oracle/`):
   original app and the same 32 routes.
 
 ## What the independent checks found that the author's battery did not
-The author's battery sends no query strings. Ahmed's R01-a sends `POST /api/auth?action=logout`.
+The author's battery sends no query strings. The external researcher's R01-a sends `POST /api/auth?action=logout`.
 The original's `/api/auth` dispatches on a `?action=` query parameter: `logout` and `refresh` on POST
 (lines 30, 34), `providers` on GET (line 10).
 
@@ -41,7 +41,7 @@ silent, of the kind the second-application audit also found.
 ## Notes
 - **Trailing-space header (18 checks).** `Authorization: Bearer ` was delivered as `Bearer`, as
   PROTOCOL.md anticipated. For the original, the outcome is the same either way (`401`).
-- **AI assistance: none.** Ahmed's `ai_assistance` field reads "none written by me." Asked after
+- **AI assistance: none.** the external researcher's `ai_assistance` field reads "none written by me." Asked after
   the run, he confirmed (2026-10-01, relayed by the author) that this means he used no AI
   assistance. `PROTOCOL.md` is left as frozen; it records the field verbatim, noting its meaning was
   pending.
