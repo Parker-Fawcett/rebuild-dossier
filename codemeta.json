@@ -1,0 +1,29 @@
+{
+  "@context": "https://w3id.org/codemeta/3.1",
+  "@type": "SoftwareSourceCode",
+  "@id": "https://github.com/Parker-Fawcett/rebuild-dossier",
+  "name": "Rebuild Dossier",
+  "description": "Open-source MCP server that derives specifications and acceptance tests for coding-agent software rebuilds and supports evaluation of behavioral fidelity.",
+  "codeRepository": "https://github.com/Parker-Fawcett/rebuild-dossier",
+  "url": "https://github.com/Parker-Fawcett/rebuild-dossier",
+  "license": "https://spdx.org/licenses/MIT",
+  "programmingLanguage": "TypeScript",
+  "runtimePlatform": "Node.js",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0003-9699-7422",
+      "givenName": "Parker",
+      "familyName": "Fawcett",
+      "url": "https://www.parkerfawcett.com/"
+    }
+  ],
+  "keywords": [
+    "software engineering",
+    "software reliability",
+    "AI agents",
+    "acceptance testing",
+    "mutation testing",
+    "model context protocol"
+  ]
+}
