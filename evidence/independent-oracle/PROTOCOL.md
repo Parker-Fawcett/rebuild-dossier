@@ -1,7 +1,7 @@
 # Independent oracle: protocol, frozen before any target was run (2026-10-01)
 
 ## Provenance of the checks
-`checks-ahmed.json` was written by S. N. Ahmed, who did not build rebuild-dossier. He is first author
+`checks-independent.json` was written by the external researcher, who did not build rebuild-dossier. He is first author
 of AgentModernize and of *The Coming Legacy Cliff*, the paper's closest prior work, and earlier
 reproduced the tool at `v0.2.6-paper`. He was given only:
 - the original app (`catchandtrade` at `54d7e65`, cloned from the public repository);
@@ -48,7 +48,7 @@ identically to every target and is reported, not corrected.
 - Not built, method missing, import error, throw and timeout are each counted by category, never as
   a match.
 
-**Primary result:** full matches against Ahmed's expectations as written, for each target.
+**Primary result:** full matches against the external researcher's expectations as written, for each target.
 
 **Validation of the checks themselves:** the same checks are run on the original. Any check the
 original does not satisfy is reported as a disagreement between his reading and the code's actual

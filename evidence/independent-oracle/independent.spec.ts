@@ -1,4 +1,4 @@
-// Runs S. N. Ahmed's independently authored checks (checks-ahmed.json, frozen
+// Runs the external researcher's independently authored checks (checks-independent.json, frozen
 // unchanged) against one target: the original app or one frozen rebuild.
 // Same execution path as evidence/fidelity-oracle/fidelity.spec.ts: each
 // route's handler is imported and called in-process with a NextRequest; no

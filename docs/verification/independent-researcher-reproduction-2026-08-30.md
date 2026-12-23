@@ -1,4 +1,4 @@
-# Independent reproduction report — S. N. Ahmed, 2026-08-30
+# Independent reproduction report — the external researcher, 2026-08-30
 
 Author of AgentModernize (cited in this project's paper). Verified independently, not at
 the project author's request beyond an invitation to reproduce the artifact.
@@ -37,5 +37,5 @@ All tests passed on `v0.2.6-paper`. No blocking issues.
 
 ## Attribution
 
-Reported by S. N. Ahmed via direct correspondence with the project author, quoted here
+Reported by the external researcher via direct correspondence with the project author, quoted here
 with his permission to be named and cited.
